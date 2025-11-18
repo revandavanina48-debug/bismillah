@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBlow – Mental Health Check & Support</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1 class="logo">MindBlow</h1>
+        <p class="tagline">Cek kesehatan mentalmu & dapatkan dukungan positif</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#tes">Tes Mental</a></li>
+            <li><a href="#cerita">Ruang Cerita</a></li>
+            <li><a href="#tema">Tema Warna</a></li>
+        </ul>
+    </nav>
+
+    <section id="tes">
+        <h2>Tes Kesehatan Mental</h2>
+        <p>Pilih tes yang ingin kamu kerjakan. Jawabanmu akan diproses dan hasilnya muncul secara otomatis.</p>
+
+        <!-- Container Tes -->
+        <div class="test-container">
+
+            <!-- Tes 1 -->
+            <div class="test-card">
+                <h3 class="test-title" onclick="toggleTes(1)">Tes Stress</h3>
+                <form id="form1" class="hidden">
+                    <div class="question"><p>1. Saya merasa tegang.</p><input type="number" min="0" max="3"></div>
+                    <div class="question"><p>2. Saya sulit rileks.</p><input type="number" min="0" max="3"></div>
+                    <div class="question"><p>3. Saya merasa tekanan berlebihan.</p><input type="number" min="0" max="3"></div>
+
+                    <button type="button" onclick="hitungTes(1)">Lihat Hasil</button>
+                    <div class="hasil" id="hasil1"></div>
+                </form>
+            </div>
+
+            <!-- Tes 2 -->
+            <div class="test-card">
+                <h3 class="test-title" onclick="toggleTes(2)">Tes Kecemasan</h3>
+                <form id="form2" class="hidden">
+                    <div class="question"><p>1. Saya mudah panik.</p><input type="number" min="0" max="3"></div>
+                    <div class="question"><p>2. Saya merasa khawatir berlebih.</p><input type="number" min="0" max="3"></div>
+                    <div class="question"><p>3. Saya sulit tidur karena cemas.</p><input type="number" min="0" max="3"></div>
+
+                    <button type="button" onclick="hitungTes(2)">Lihat Hasil</button>
+                    <div class="hasil" id="hasil2"></div>
+                </form>
+            </div>
+
+            <!-- Tes 3 -->
+            <div class="test-card">
+                <h3 class="test-title" onclick="toggleTes(3)">Tes Depresi</h3>
+                <form id="form3" class="hidden">
+                    <div class="question"><p>1. Saya kehilangan minat.</p><input type="number" min="0" max="3"></div>
+                    <div class="question"><p>2. Saya merasa sedih terus-menerus.</p><input type="number" min="0" max="3"></div>
+                    <div class="question"><p>3. Saya merasa tidak berharga.</p><input type="number" min="0" max="3"></div>
+
+                    <button type="button" onclick="hitungTes(3)">Lihat Hasil</button>
+                    <div class="hasil" id="hasil3"></div>
+                </form>
+            </div>
+
+            <!-- Tes 4 -->
+            <div class="test-card">
+                <h3 class="test-title" onclick="toggleTes(4)">Tes Emosi</h3>
+                <form id="form4" class="hidden">
+                    <div class="question"><p>1. Saya mudah marah.</p><input type="number" min="0" max="3"></div>
+                    <div class="question"><p>2. Suasana hati saya sering berubah.</p><input type="number" min="0" max="3"></div>
+                    <div class="question"><p>3. Saya sulit mengendalikan emosi.</p><input type="number" min="0" max="3"></div>
+
+                    <button type="button" onclick="hitungTes(4)">Lihat Hasil</button>
+                    <div class="hasil" id="hasil4"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="cerita">
+        <h2>Ruang Cerita</h2>
+        <p>Curahkan isi hatimu. Cerita akan tersimpan di perangkatmu (aman, private).</p>
+
+        <textarea id="inputCerita" placeholder="Tulis ceritamu di sini..."></textarea>
+        <button onclick="simpanCerita()">Simpan Cerita</button>
+
+        <h3>Cerita Kamu:</h3>
+        <div id="listCerita"></div>
+    </section>
+
+    <section id="tema">
+        <h2>Tema Warna</h2>
+        <p>Pilih tema warna untuk tampilan web:</p>
+
+        <div class="theme-buttons">
+            <button onclick="setTema('mint')">Mint</button>
+            <button onclick="setTema('purple')">Purple</button>
+            <button onclick="setTema('premium')">Mint + Purple (Default)</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>MindBlow — Created by Tim ZynAIva</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
